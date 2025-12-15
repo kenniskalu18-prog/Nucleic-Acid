@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nucleic Acids | JUPEB/A-Level Biology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #5D3A9B;
+            --secondary: #9C27B0;
+            --accent: #00BCD4;
+            --light: #F3E5F5;
+            --dark: #311B92;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --dna-blue: #2196F3;
+            --rna-red: #F44336;
+            --text: #1A237E;
+            --bg-light: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+            max-width: 100%;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Floating background elements */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            color: var(--primary);
+            font-size: 24px;
+            animation: float 20s infinite linear;
+        }
+        
+        .floating-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(93, 58, 155, 0.1);
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 8px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(156, 39, 176, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 188, 212, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent), #E040FB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            padding: 0 10px;
+            word-wrap: break-word;
+        }
+        
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            padding: 0 10px;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+            position: relative;
+            font-size: 1.5rem;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 20px 0 12px;
+            font-size: 1.3rem;
+        }
+        
+        h4 {
+            color: var(--primary);
+            margin: 15px 0 8px;
+            font-size: 1.1rem;
+        }
+        
+        .content-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            padding: 25px 0;
+            width: 100%;
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .intro-card {
+            background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .definition-box {
+            background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid var(--success);
+        }
+        
+        .formula-box {
+            background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 12px 0;
+            text-align: center;
+            font-family: 'Cambria Math', serif;
+            font-size: 1rem;
+            border-left: 4px solid var(--primary);
+            overflow-x: auto;
+        }
+        
+        .example-box {
+            background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid var(--secondary);
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        .concept-box {
+            background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid var(--success);
+        }
+        
+        .step-box {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid var(--dna-blue);
+        }
+        
+        .principle-box {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .dna-box {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--dna-blue);
+        }
+        
+        .rna-box {
+            background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--rna-red);
+        }
+        
+        .diagram-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+        }
+        
+        .diagram {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border-radius: 6px;
+            overflow: hidden;
+            font-size: 0.9rem;
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+        
+        tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 8px 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #27ae60);
+        }
+        
+        .quiz-section {
+            background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid var(--secondary);
+            width: 100%;
+        }
+        
+        .quiz-instructions {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .quiz-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            width: 100%;
+        }
+        
+        .timer {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            color: var(--accent);
+            background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+            padding: 8px;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .options {
+            margin-left: 0;
+        }
+        
+        .option {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .option:hover {
+            background-color: #e3f2fd;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .option.selected {
+            background-color: #bbdefb;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .option.correct {
+            background-color: #c8e6c9;
+            border-left: 3px solid var(--success);
+        }
+        
+        .option.incorrect {
+            background-color: #ffcdd2;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .results {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid var(--success);
+            width: 100%;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--success);
+            margin: 12px 0;
+        }
+        
+        .feedback {
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            text-align: left;
+        }
+        
+        .strength {
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .improvement {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .homework {
+            background: linear-gradient(135deg, #FCE4EC, #F8BBD9);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid #E91E63;
+            width: 100%;
+        }
+        
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+            justify-content: center;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+            border-top: 6px solid var(--accent);
+            width: 100%;
+        }
+        
+        .creator-link {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        
+        .creator-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .creator-link a:hover {
+            color: var(--accent);
+        }
+        
+        /* Tablet styles */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+                padding: 0 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            h3 {
+                font-size: 1.4rem;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .content-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+            
+            .wide-card {
+                grid-column: 1 / -1;
+            }
+            
+            table {
+                font-size: 1rem;
+                display: table;
+                overflow-x: visible;
+                white-space: normal;
+            }
+        }
+        
+        /* Desktop styles */
+        @media (min-width: 992px) {
+            .container {
+                max-width: 960px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+        }
+        
+        /* Large desktop styles */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        
+        /* Small mobile adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            header {
+                padding: 15px 0;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .tagline {
+                font-size: 0.9rem;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            .btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+                display: block;
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .resource-links {
+                flex-direction: column;
+            }
+        }
+        
+        /* Prevent horizontal scrolling */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Ensure all content fits within viewport */
+        img, table, .formula-box, .example-box {
+            max-width: 100%;
+        }
+        
+        /* Improve text readability on small screens */
+        p, li, td {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 767px) {
+            p, li, td {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating background elements -->
+    <div class="floating-bg" id="floatingBg"></div>
+    
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-dna"></i>
+            </div>
+            <h1>Nucleic Acids</h1>
+            <p class="tagline">The Blueprint of Life: DNA and RNA</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content-grid">
+            <section class="card intro-card wide-card">
+                <h2>Welcome to Nucleic Acids!</h2>
+                <p>This comprehensive resource will explore the fascinating world of nucleic acids - the molecules that store and transmit genetic information. Get ready to learn about:</p>
+                <ul>
+                    <li>DNA and RNA structure and differences</li>
+                    <li>Nucleotides: Purines and Pyrimidines</li>
+                    <li>DNA replication: Semi-conservative mechanism</li>
+                    <li>Central Dogma of Molecular Biology</li>
+                    <li>Transcription and Translation processes</li>
+                    <li>Genetic code and protein synthesis</li>
+                    <li>Mutations and their effects</li>
+                </ul>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>I. Introduction to Nucleic Acids</h2>
+                
+                <div class="definition-box">
+                    <p><strong>Nucleic acids</strong> are biopolymers essential for all known forms of life. They are composed of nucleotides and carry genetic information.</p>
+                </div>
+                
+                <h3>Key Characteristics of Nucleic Acids:</h3>
+                <ol>
+                    <li>There are two main types: <strong>DNA</strong> (Deoxyribonucleic Acid) and <strong>RNA</strong> (Ribonucleic Acid)</li>
+                    <li>DNA stores genetic information, while RNA helps express this information</li>
+                    <li>Discovered in 1869 by Friedrich Miescher as "nuclein"</li>
+                    <li>In 1953, Watson and Crick proposed the double-helix structure of DNA</li>
+                    <li>Nucleic acids direct protein synthesis and cellular activities</li>
+                </ol>
+                
+                <div class="concept-box">
+                    <p><strong>Biological Importance:</strong> Nucleic acids are the genetic material of all cells, containing instructions for growth, development, functioning, and reproduction of organisms.</p>
+                </div>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>II. Structure of Nucleotides</h2>
+                
+                <h3>A. Components of a Nucleotide</h3>
+                
+                <div class="step-box">
+                    <h4>Three Building Blocks</h4>
+                    <p>Every nucleotide consists of three components:</p>
+                    <ul>
+                        <li><strong>Phosphate Group:</strong> Provides negative charge and connects nucleotides</li>
+                        <li><strong>Pentose Sugar:</strong> Ribose in RNA or Deoxyribose in DNA</li>
+                        <li><strong>Nitrogenous Base:</strong> Purine or Pyrimidine</li>
+                    </ul>
+                </div>
+                
+                <div class="diagram-box">
+                    <h4>Nucleotide Structure</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Nucleotide_Structure.svg/600px-Nucleotide_Structure.svg.png" alt="Nucleotide structure" class="diagram">
+                    <p>Basic structure of a nucleotide showing phosphate, sugar, and base components</p>
+                </div>
+                
+                <h3>B. Nitrogenous Bases: Purines and Pyrimidines</h3>
+                
+                <div class="dna-box">
+                    <h4>Purines (Double-ring structure)</h4>
+                    <ul>
+                        <li><strong>Adenine (A):</strong> Pairs with Thymine in DNA or Uracil in RNA</li>
+                        <li><strong>Guanine (G):</strong> Pairs with Cytosine</li>
+                        <li>Both are found in DNA and RNA</li>
+                    </ul>
+                </div>
+                
+                <div class="rna-box">
+                    <h4>Pyrimidines (Single-ring structure)</h4>
+                    <ul>
+                        <li><strong>Cytosine (C):</strong> Found in both DNA and RNA</li>
+                        <li><strong>Thymine (T):</strong> Found only in DNA</li>
+                        <li><strong>Uracil (U):</strong> Found only in RNA (replaces Thymine)</li>
+                    </ul>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Base Type</th>
+                            <th>Structure</th>
+                            <th>Found in DNA</th>
+                            <th>Found in RNA</th>
+                            <th>Pairs with</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Adenine (Purine)</td>
+                            <td>Double-ring</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>T (DNA) or U (RNA)</td>
+                        </tr>
+                        <tr>
+                            <td>Guanine (Purine)</td>
+                            <td>Double-ring</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>C</td>
+                        </tr>
+                        <tr>
+                            <td>Cytosine (Pyrimidine)</td>
+                            <td>Single-ring</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>G</td>
+                        </tr>
+                        <tr>
+                            <td>Thymine (Pyrimidine)</td>
+                            <td>Single-ring</td>
+                            <td>Yes</td>
+                            <td>No</td>
+                            <td>A</td>
+                        </tr>
+                        <tr>
+                            <td>Uracil (Pyrimidine)</td>
+                            <td>Single-ring</td>
+                            <td>No</td>
+                            <td>Yes</td>
+                            <td>A</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>C. Base Pairing Rules (Chargaff's Rules)</h3>
+                
+                <div class="concept-box">
+                    <p><strong>Chargaff's Rules:</strong> In double-stranded DNA, the amount of Adenine equals Thymine (A=T), and the amount of Guanine equals Cytosine (G=C).</p>
+                </div>
+                
+                <div class="step-box">
+                    <h4>Hydrogen Bonding</h4>
+                    <ul>
+                        <li><strong>A-T Pair:</strong> Forms 2 hydrogen bonds</li>
+                        <li><strong>G-C Pair:</strong> Forms 3 hydrogen bonds (stronger)</li>
+                        <li>Complementary base pairing ensures accurate DNA replication</li>
+                    </ul>
+                </div>
+                
+                <div class="diagram-box">
+                    <h4>DNA Base Pairing</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/DNA_chemical_structure.svg/800px-DNA_chemical_structure.svg.png" alt="DNA base pairing" class="diagram">
+                    <p>DNA structure showing complementary base pairing between strands</p>
+                </div>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>III. DNA Structure and Organization</h2>
+                
+                <h3>A. The DNA Double Helix (Watson-Crick Model)</h3>
+                
+                <div class="definition-box">
+                    <p><strong>DNA</strong> is a double-stranded helical molecule that stores genetic information in all living organisms.</p>
+                </div>
+                
+                <div class="step-box">
+                    <h4>Key Features of DNA Structure</h4>
+                    <ul>
+                        <li><strong>Double Helix:</strong> Two antiparallel strands twist around each other</li>
+                        <li><strong>Antiparallel:</strong> One strand runs 5'→3', the other runs 3'→5'</li>
+                        <li><strong>Sugar-phosphate Backbone:</strong> Forms the outer structure</li>
+                        <li><strong>Bases Face Inward:</strong> Hydrogen-bonded in complementary pairs</li>
+                        <li><strong>Right-handed Twist:</strong> B-DNA is the most common form</li>
+                    </ul>
+                </div>
+                
+                <div class="diagram-box">
+                    <h4>DNA Double Helix</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/DNA_Structure%2BKey%2BLabelled.pn_NoBB.png/800px-DNA_Structure%2BKey%2BLabelled.pn_NoBB.png" alt="DNA double helix" class="diagram">
+                    <p>The iconic double helix structure of DNA with labeled components</p>
+                </div>
+                
+                <h3>B. DNA vs RNA Comparison</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>DNA</th>
+                            <th>RNA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sugar</strong></td>
+                            <td>Deoxyribose (H at 2' carbon)</td>
+                            <td>Ribose (OH at 2' carbon)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bases</strong></td>
+                            <td>A, T, G, C</td>
+                            <td>A, U, G, C</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Strands</strong></td>
+                            <td>Double-stranded (usually)</td>
+                            <td>Single-stranded (usually)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stability</strong></td>
+                            <td>More stable (deoxyribose, double strand)</td>
+                            <td>Less stable (ribose, single strand)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Location</strong></td>
+                            <td>Nucleus (eukaryotes)</td>
+                            <td>Nucleus and cytoplasm</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Function</strong></td>
+                            <td>Long-term genetic storage</td>
+                            <td>Protein synthesis, gene regulation</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>C. Chromosome Organization</h3>
+                
+                <div class="step-box">
+                    <h4>DNA Packaging in Eukaryotes</h4>
+                    <ul>
+                        <li><strong>DNA wraps around histone proteins</strong> to form nucleosomes</li>
+                        <li><strong>Nucleosomes coil</strong> to form chromatin fibers</li>
+                        <li><strong>Chromatin fibers loop</strong> and fold to form chromosomes</li>
+                        <li><strong>Chromosomes condense</strong> during cell division</li>
+                    </ul>
+                </div>
+                
+                <div class="diagram-box">
+                    <h4>DNA Packaging</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Chromatin_Structures.png/800px-Chromatin_Structures.png" alt="DNA packaging" class="diagram">
+                    <p>Hierarchical organization of DNA from double helix to chromosome</p>
+                </div>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>IV. DNA Replication</h2>
+                
+                <h3>A. Semi-conservative Replication</h3>
+                
+                <div class="definition-box">
+                    <p><strong>Semi-conservative replication</strong> is the process where each new DNA molecule contains one original strand and one newly synthesized strand.</p>
+                </div>
+                
+                <div class="principle-box">
+                    <p><strong>Meselson-Stahl Experiment (1958):</strong> Provided conclusive evidence for semi-conservative replication using nitrogen isotopes (¹⁵N and ¹⁴N).</p>
+                </div>
+                
+                <h3>B. Steps of DNA Replication</h3>
+                
+                <div class="step-box">
+                    <h4>1. Initiation</h4>
+                    <ul>
+                        <li>Begins at specific sites called <strong>origins of replication</strong></li>
+                        <li><strong>Helicase</strong> unwinds the DNA double helix</li>
+                        <li><strong>Single-strand binding proteins</strong> stabilize unwound strands</li>
+                        <li><strong>Topoisomerase</strong> relieves twisting tension ahead of replication fork</li>
+                    </ul>
+                </div>
+                
+                <div class="step-box">
+                    <h4>2. Elongation</h4>
+                    <ul>
+                        <li><strong>Primase</strong> synthesizes RNA primers</li>
+                        <li><strong>DNA polymerase III</strong> adds nucleotides in 5'→3' direction</li>
+                        <li><strong>Leading strand:</strong> Synthesized continuously toward replication fork</li>
+                        <li><strong>Lagging strand:</strong> Synthesized discontinuously as Okazaki fragments</li>
+                        <li>DNA polymerase can only add nucleotides to 3' end</li>
+                    </ul>
+                </div>
+                
+                <div class="step-box">
+                    <h4>3. Termination</h4>
+                    <ul>
+                        <li><strong>DNA polymerase I</strong> replaces RNA primers with DNA</li>
+                        <li><strong>DNA ligase</strong> joins Okazaki fragments on lagging strand</li>
+                        <li>Replication continues until entire molecule is copied</li>
+                        <li>In eukaryotes, telomeres protect chromosome ends</li>
+                    </ul>
+                </div>
+                
+                <div class="diagram-box">
+                    <h4>DNA Replication Fork</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/DNA_replication_en.svg/800px-DNA_replication_en.svg.png" alt="DNA replication" class="diagram">
+                    <p>The replication fork showing leading and lagging strand synthesis</p>
+                </div>
+                
+                <h3>C. Key Enzymes in DNA Replication</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Enzyme</th>
+                            <th>Function</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Helicase</strong></td>
+                            <td>Unwinds DNA double helix</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Primase</strong></td>
+                            <td>Synthesizes RNA primers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DNA Polymerase III</strong></td>
+                            <td>Main enzyme for DNA synthesis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DNA Polymerase I</strong></td>
+                            <td>Removes primers and fills gaps</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DNA Ligase</strong></td>
+                            <td>Joins Okazaki fragments</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Topoisomerase</strong></td>
+                            <td>Relieves supercoiling tension</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Single-strand Binding Proteins</strong></td>
+                            <td>Stabilize unwound DNA strands</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>V. Central Dogma of Molecular Biology</h2>
+                
+                <div class="definition-box">
+                    <p>The <strong>Central Dogma</strong> describes the flow of genetic information: DNA → RNA → Protein.</p>
+                </div>
+                
+                <div class="diagram-box">
+                    <h4>Central Dogma Diagram</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Central_Dogma_of_Molecular_Biochemistry_with_Enzymes.jpg/800px-Central_Dogma_of_Molecular_Biochemistry_with_Enzymes.jpg" alt="Central Dogma" class="diagram">
+                    <p>Flow of genetic information from DNA to RNA to protein</p>
+                </div>
+                
+                <h3>A. Transcription: DNA → RNA</h3>
+                
+                <div class="definition-box">
+                    <p><strong>Transcription</strong> is the process of copying DNA sequence into RNA sequence by RNA polymerase.</p>
+                </div>
+                
+                <div class="step-box">
+                    <h4>Steps of Transcription</h4>
+                    <ul>
+                        <li><strong>Initiation:</strong> RNA polymerase binds to promoter region</li>
+                        <li><strong>Elongation:</strong> RNA polymerase synthesizes RNA 5'→3' using DNA template</li>
+                        <li><strong>Termination:</strong> RNA polymerase reaches terminator sequence</li>
+                        <li><strong>Processing:</strong> In eukaryotes, pre-mRNA is modified (5' cap, poly-A tail, splicing)</li>
+                    </ul>
+                </div>
+                
+                <h3>B. Types of RNA</h3>
+                
+                <div class="rna-box">
+                    <h4>Messenger RNA (mRNA)</h4>
+                    <ul>
+                        <li>Carries genetic code from DNA to ribosomes</li>
+                        <li>Template for protein synthesis</li>
+                        <li>Contains codons (3-base sequences)</li>
+                    </ul>
+                </div>
+                
+                <div class="rna-box">
+                    <h4>Transfer RNA (tRNA)</h4>
+                    <ul>
+                        <li>Brings amino acids to ribosomes</li>
+                        <li>Contains anticodon complementary to mRNA codon</li>
+                        <li>Cloverleaf structure with amino acid attachment site</li>
+                    </ul>
+                </div>
+                
+                <div class="rna-box">
+                    <h4>Ribosomal RNA (rRNA)</h4>
+                    <ul>
+                        <li>Structural and catalytic component of ribosomes</li>
+                        <li>Most abundant RNA in cells</li>
+                        <li>Forms peptide bonds during translation</li>
+                    </ul>
+                </div>
+                
+                <h3>C. Translation: RNA → Protein</h3>
+                
+                <div class="definition-box">
+                    <p><strong>Translation</strong> is the process of synthesizing proteins from mRNA template at ribosomes.</p>
+                </div>
+                
+                <div class="step-box">
+                    <h4>Steps of Translation</h4>
+                    <ul>
+                        <li><strong>Initiation:</strong> Ribosome assembles on mRNA start codon (AUG)</li>
+                        <li><strong>Elongation:</strong> Amino acids are added to growing polypeptide chain</li>
+                        <li><strong>Termination:</strong> Ribosome reaches stop codon (UAA, UAG, UGA)</li>
+                        <li><strong>Protein folding:</strong> Polypeptide folds into functional 3D structure</li>
+                    </ul>
+                </div>
+                
+                <div class="diagram-box">
+                    <h4>Translation Process</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Peptide_syn.png/800px-Peptide_syn.png" alt="Translation" class="diagram">
+                    <p>Ribosome translating mRNA into polypeptide chain</p>
+                </div>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>VI. Genetic Code and Protein Synthesis</h2>
+                
+                <h3>A. The Genetic Code</h3>
+                
+                <div class="definition-box">
+                    <p>The <strong>genetic code</strong> is the set of rules by which information in DNA/RNA is translated into proteins.</p>
+                </div>
+                
+                <div class="step-box">
+                    <h4>Key Features of Genetic Code</h4>
+                    <ul>
+                        <li><strong>Triplet:</strong> 3 nucleotides = 1 codon</li>
+                        <li><strong>Universal:</strong> Same in almost all organisms</li>
+                        <li><strong>Degenerate:</strong> Multiple codons code for same amino acid</li>
+                        <li><strong>Unambiguous:</strong> Each codon specifies only one amino acid</li>
+                        <li><strong>Non-overlapping:</strong> Read in consecutive groups of three</li>
+                        <li><strong>Start codon:</strong> AUG (codes for Methionine)</li>
+                        <li><strong>Stop codons:</strong> UAA, UAG, UGA (no amino acid)</li>
+                    </ul>
+                </div>
+                
+                <h3>B. Codon-Anticodon Recognition</h3>
+                
+                <div class="step-box">
+                    <h4>Wobble Hypothesis</h4>
+                    <ul>
+                        <li>First two bases of codon pair strictly with anticodon</li>
+                        <li>Third base can "wobble" - less specific pairing</li>
+                        <li>Allows fewer tRNAs to recognize all codons</li>
+                        <li>Example: tRNA with anticodon 3'-UAG-5' can recognize codons 5'-AUC-3' and 5'-AUU-3'</li>
+                    </ul>
+                </div>
+                
+                <h3>C. Protein Synthesis Regulation</h3>
+                
+                <div class="step-box">
+                    <h4>Gene Expression Control</h4>
+                    <ul>
+                        <li><strong>Operons:</strong> In prokaryotes (e.g., lac operon)</li>
+                        <li><strong>Transcription factors:</strong> Regulate gene transcription</li>
+                        <li><strong>Epigenetics:</strong> Chemical modifications affecting gene expression</li>
+                        <li><strong>Post-translational modifications:</strong> Modify proteins after synthesis</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>VII. Mutations and Genetic Variations</h2>
+                
+                <h3>A. Types of Mutations</h3>
+                
+                <div class="definition-box">
+                    <p>A <strong>mutation</strong> is a permanent change in the DNA sequence.</p>
+                </div>
+                
+                <div class="step-box">
+                    <h4>Point Mutations (Single Base Changes)</h4>
+                    <ul>
+                        <li><strong>Silent:</strong> No change in amino acid (due to codon degeneracy)</li>
+                        <li><strong>Missense:</strong> Changes one amino acid to another</li>
+                        <li><strong>Nonsense:</strong> Creates a premature stop codon</li>
+                    </ul>
+                </div>
+                
+                <div class="step-box">
+                    <h4>Frameshift Mutations</h4>
+                    <ul>
+                        <li>Insertion or deletion of nucleotides not in multiples of three</li>
+                        <li>Shifts reading frame, altering all downstream amino acids</li>
+                        <li>Usually more severe than point mutations</li>
+                    </ul>
+                </div>
+                
+                <h3>B. Causes of Mutations</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Causes</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Spontaneous</strong></td>
+                            <td>Errors in DNA replication</td>
+                            <td>Tautomeric shifts, replication slippage</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Induced</strong></td>
+                            <td>Environmental factors</td>
+                            <td>UV radiation (thymine dimers), chemicals (mutagens)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>C. DNA Repair Mechanisms</h3>
+                
+                <div class="step-box">
+                    <h4>Proofreading by DNA Polymerase</h4>
+                    <ul>
+                        <li>DNA polymerase has 3'→5' exonuclease activity</li>
+                        <li>Removes incorrectly paired nucleotides during replication</li>
+                        <li>Reduces error rate from ~10⁻⁴ to ~10⁻⁶</li>
+                    </ul>
+                </div>
+                
+                <div class="step-box">
+                    <h4>Mismatch Repair</h4>
+                    <ul>
+                        <li>Corrects errors missed by proofreading</li>
+                        <li>Recognizes mismatched bases after replication</li>
+                        <li>Excision repair enzymes remove and replace incorrect bases</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2>Practice Problems ✍️</h2>
+                
+                <div class="example-box">
+                    <p><strong>Problem 1:</strong> If a DNA strand has the sequence 5'-ATG CCT GAA TTC-3', what is the sequence of the complementary strand?</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Problem 2:</strong> Explain why DNA replication is described as semi-conservative.</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Problem 3:</strong> Compare and contrast DNA and RNA in terms of structure and function.</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Problem 4:</strong> Describe the process of transcription in eukaryotes.</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Problem 5:</strong> Given the DNA template strand 3'-TAC GGT ACT-5', what amino acids would be coded for?</p>
+                </div>
+                
+                <h3>Solutions</h3>
+                
+                <div class="example-box">
+                    <p><strong>Solution 1:</strong> Complementary strand: 3'-TAC GGA CTT AAG-5' (written 5'→3': 5'-GAA TTC AGG CAT-3')</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Solution 2:</strong> Semi-conservative replication means each new DNA molecule consists of one original (parental) strand and one newly synthesized (daughter) strand. This was proven by the Meselson-Stahl experiment.</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Solution 3:</strong> DNA: double-stranded, deoxyribose sugar, thymine, stable, stores genetic information. RNA: single-stranded, ribose sugar, uracil, less stable, involved in protein synthesis.</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Solution 4:</strong> Transcription: RNA polymerase binds promoter → unwinds DNA → synthesizes RNA 5'→3' using DNA template → reaches terminator → in eukaryotes, pre-mRNA is processed (5' cap, poly-A tail, splicing).</p>
+                </div>
+                
+                <div class="example-box">
+                    <p><strong>Solution 5:</strong> Template: 3'-TAC GGT ACT-5' → mRNA: 5'-AUG CCA UGA-3' → Amino acids: AUG (Met), CCA (Pro), UGA (Stop).</p>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2>Key Concepts Recap</h2>
+                
+                <div class="concept-box">
+                    <h3>Nucleotides</h3>
+                    <p>Building blocks: phosphate + sugar + nitrogenous base (A, T, G, C, U)</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>DNA Structure</h3>
+                    <p>Double helix, antiparallel strands, complementary base pairing (A=T, G≡C)</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>DNA Replication</h3>
+                    <p>Semi-conservative, occurs at replication fork, requires multiple enzymes</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Central Dogma</h3>
+                    <p>DNA → transcription → RNA → translation → protein</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Genetic Code</h3>
+                    <p>Triplet, universal, degenerate, unambiguous, 64 codons for 20 amino acids</p>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Mutations</h3>
+                    <p>Changes in DNA sequence: point mutations and frameshift mutations</p>
+                </div>
+            </section>
+            
+            <section class="card wide-card">
+                <h2>Learning Resources</h2>
+                <p>Enhance your understanding with these resources:</p>
+                
+                <div class="resource-links">
+                    <a href="https://www.youtube.com/watch?v=8kK2zwjRV0M" class="btn" target="_blank">
+                        <i class="fab fa-youtube"></i> DNA Structure & Replication
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=itsb2SqR-R0" class="btn" target="_blank">
+                        <i class="fab fa-youtube"></i> Transcription & Translation
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=Qqe4thU-os8" class="btn" target="_blank">
+                        <i class="fab fa-youtube"></i> Central Dogma Explained
+                    </a>
+                </div>
+                
+                <div class="creator-link">
+                    <p>Tutor: Kennis | Tutorial: Toscana | Contact: +234 803 933 1829 | Year: 2025</p>
+                    <p>Page designed by <a href="https://wa.me/qr/5XXPE2NTKQGSO1" target="_blank">KenStack</a></p>
+                </div>
+            </section>
+        </div>
+        
+        <section class="quiz-section wide-card">
+            <h2>Quiz Time! 🧠</h2>
+            <p>Test your knowledge with 30 questions about Nucleic Acids!</p>
+            
+            <div class="quiz-instructions">
+                <h3><i class="fas fa-info-circle"></i> Quiz Instructions</h3>
+                <p><strong>Topic:</strong> Nucleic Acids</p>
+                <p><strong>Duration:</strong> 30 minutes ⏱️</p>
+                <p><strong>Questions:</strong> 30 multiple-choice questions</p>
+                <p>After submission, you'll receive detailed feedback with your score, percentage, and personalized analysis.</p>
+                <p><strong>Remember:</strong> This is a learning tool to help you identify strengths and areas for improvement.</p>
+            </div>
+            
+            <button id="startQuiz" class="btn">
+                <i class="fas fa-play"></i> Start Quiz Now
+            </button>
+            
+            <div id="quizContainer" class="quiz-container hidden">
+                <div class="timer" id="timer">30:00</div>
+                
+                <div id="questions">
+                    <!-- Questions will be inserted here by JavaScript -->
+                </div>
+                
+                <button id="submitQuiz" class="btn btn-success">
+                    <i class="fas fa-paper-plane"></i> Submit Quiz
+                </button>
+            </div>
+            
+            <div id="results" class="results hidden">
+                <!-- Results will be displayed here -->
+            </div>
+        </section>
+        
+        <section class="homework wide-card">
+            <h2>Homework Assignment</h2>
+            <ul>
+                <li>🎯 Draw and label the structure of a nucleotide</li>
+                <li>🎯 Explain the Meselson-Stahl experiment and its significance</li>
+                <li>🎯 Compare DNA and RNA in a detailed table</li>
+                <li>🎯 Describe the process of transcription and translation</li>
+                <li>🎯 Complete the quiz and review any incorrect answers</li>
+            </ul>
+        </section>
+        
+        <section class="card wide-card">
+            <h2>End of Class</h2>
+            <p>Excellent work today! 👏</p>
+            <p>You've explored the fascinating world of nucleic acids - the molecules that store and transmit the genetic code of life.</p>
+            <p>Remember: "DNA is like a computer program but far, far more advanced than any software ever created." - Bill Gates</p>
+            <p>Keep exploring the amazing world of molecular biology! 🧬🌟</p>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Nucleic Acids Learning Resource &copy; 2025</p>
+            <p>Designed for JUPEB/A-Level Biology Students</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating background elements
+        function createFloatingElements() {
+            const floatingBg = document.getElementById('floatingBg');
+            const biologyIcons = [
+                'fa-dna', 'fa-vial', 'fa-microscope', 'fa-atom', 
+                'fa-flask', 'fa-seedling', 'fa-dna', 'fa-stethoscope',
+                'fa-prescription-bottle', 'fa-mortar-pestle', 'fa-dna', 'fa-vial'
+            ];
+            
+            // Create floating icons
+            for (let i = 0; i < 20; i++) {
+                const icon = document.createElement('i');
+                icon.className = `floating-element fas ${biologyIcons[Math.floor(Math.random() * biologyIcons.length)]}`;
+                icon.style.left = `${Math.random() * 100}%`;
+                icon.style.animationDelay = `${Math.random() * 20}s`;
+                icon.style.fontSize = `${Math.random() * 20 + 15}px`;
+                floatingBg.appendChild(icon);
+            }
+            
+            // Create floating bubbles
+            for (let i = 0; i < 15; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'floating-bubble';
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.animationDelay = `${Math.random() * 15}s`;
+                bubble.style.width = `${Math.random() * 40 + 10}px`;
+                bubble.style.height = bubble.style.width;
+                floatingBg.appendChild(bubble);
+            }
+        }
+        
+        // Initialize floating elements
+        createFloatingElements();
+
+        // Quiz questions array (30 questions)
+        const quizQuestions = [
+            {
+                question: "Which of the following is NOT a component of a nucleotide?",
+                options: [
+                    "Phosphate group",
+                    "Amino acid",
+                    "Pentose sugar",
+                    "Nitrogenous base"
+                ],
+                correct: 1,
+                explanation: "A nucleotide consists of a phosphate group, pentose sugar (ribose or deoxyribose), and nitrogenous base. Amino acids are components of proteins, not nucleotides."
+            },
+            {
+                question: "What type of bond holds the two strands of DNA together?",
+                options: [
+                    "Covalent bonds",
+                    "Ionic bonds",
+                    "Hydrogen bonds",
+                    "Peptide bonds"
+                ],
+                correct: 2,
+                explanation: "The two strands of DNA are held together by hydrogen bonds between complementary base pairs (A-T with 2 bonds, G-C with 3 bonds)."
+            },
+            {
+                question: "Which nitrogenous base is found in RNA but not DNA?",
+                options: [
+                    "Adenine",
+                    "Guanine",
+                    "Uracil",
+                    "Thymine"
+                ],
+                correct: 2,
+                explanation: "Uracil is found in RNA, where it replaces thymine. Thymine is found only in DNA."
+            },
+            {
+                question: "According to Chargaff's rules, if a DNA sample contains 20% adenine, what percentage of guanine would it contain?",
+                options: [
+                    "20%",
+                    "30%",
+                    "40%",
+                    "Cannot determine from given information"
+                ],
+                correct: 1,
+                explanation: "Chargaff's rules state A=T and G=C. If A=20%, then T=20%, totaling 40%. The remaining 60% is G+C, so G=30% and C=30%."
+            },
+            {
+                question: "What is the direction of DNA synthesis during replication?",
+                options: [
+                    "3' → 5'",
+                    "5' → 3'",
+                    "Both directions simultaneously",
+                    "Direction varies by organism"
+                ],
+                correct: 1,
+                explanation: "DNA polymerase can only add nucleotides to the 3' end of a growing strand, so DNA synthesis always occurs in the 5' → 3' direction."
+            },
+            {
+                question: "Which enzyme is responsible for unwinding the DNA double helix during replication?",
+                options: [
+                    "DNA polymerase",
+                    "Helicase",
+                    "Ligase",
+                    "Primase"
+                ],
+                correct: 1,
+                explanation: "Helicase is the enzyme that unwinds the DNA double helix by breaking hydrogen bonds between base pairs."
+            },
+            {
+                question: "What is the function of DNA ligase?",
+                options: [
+                    "Unwinds DNA",
+                    "Synthesizes RNA primers",
+                    "Joins Okazaki fragments",
+                    "Proofreads DNA synthesis"
+                ],
+                correct: 2,
+                explanation: "DNA ligase joins Okazaki fragments on the lagging strand during DNA replication by catalyzing the formation of phosphodiester bonds."
+            },
+            {
+                question: "Which of the following best describes the Central Dogma of molecular biology?",
+                options: [
+                    "DNA → RNA → Protein",
+                    "RNA → DNA → Protein",
+                    "Protein → RNA → DNA",
+                    "DNA → Protein → RNA"
+                ],
+                correct: 0,
+                explanation: "The Central Dogma describes the flow of genetic information: DNA is transcribed to RNA, which is translated to protein."
+            },
+            {
+                question: "During transcription, which DNA strand serves as the template for RNA synthesis?",
+                options: [
+                    "Coding strand",
+                    "Non-template strand",
+                    "Template strand",
+                    "Leading strand"
+                ],
+                correct: 2,
+                explanation: "RNA polymerase uses the template strand (3'→5') to synthesize RNA complementary to it. The other strand is called the coding strand."
+            },
+            {
+                question: "What is the start codon that initiates protein synthesis?",
+                options: [
+                    "UAA",
+                    "UAG",
+                    "UGA",
+                    "AUG"
+                ],
+                correct: 3,
+                explanation: "AUG is the start codon that codes for methionine and initiates translation. UAA, UAG, and UGA are stop codons."
+            },
+            {
+                question: "Which type of RNA carries amino acids to the ribosome during translation?",
+                options: [
+                    "mRNA",
+                    "tRNA",
+                    "rRNA",
+                    "snRNA"
+                ],
+                correct: 1,
+                explanation: "Transfer RNA (tRNA) carries amino acids to the ribosome and has an anticodon complementary to the mRNA codon."
+            },
+            {
+                question: "What is the function of the poly-A tail added to eukaryotic mRNA?",
+                options: [
+                    "Initiation of transcription",
+                    "Protection from degradation",
+                    "Ribosome binding",
+                    "Splicing of introns"
+                ],
+                correct: 1,
+                explanation: "The poly-A tail at the 3' end of eukaryotic mRNA protects it from degradation and aids in export from the nucleus."
+            },
+            {
+                question: "Which of the following mutations would likely be most severe?",
+                options: [
+                    "Silent mutation in the third base of a codon",
+                    "Missense mutation changing one amino acid",
+                    "Nonsense mutation creating a premature stop codon",
+                    "Insertion of three nucleotides"
+                ],
+                correct: 2,
+                explanation: "A nonsense mutation creates a premature stop codon, resulting in a truncated, often nonfunctional protein, which is usually more severe than other mutation types."
+            },
+            {
+                question: "What is the role of topoisomerase in DNA replication?",
+                options: [
+                    "Unwinds DNA",
+                    "Relieves supercoiling tension",
+                    "Synthesizes RNA primers",
+                    "Proofreads new DNA"
+                ],
+                correct: 1,
+                explanation: "Topoisomerase relieves supercoiling tension ahead of the replication fork by cutting and resealing DNA strands."
+            },
+            {
+                question: "Which sugar is present in RNA nucleotides?",
+                options: [
+                    "Glucose",
+                    "Deoxyribose",
+                    "Ribose",
+                    "Fructose"
+                ],
+                correct: 2,
+                explanation: "RNA contains ribose sugar, which has a hydroxyl group at the 2' carbon. DNA contains deoxyribose, which has hydrogen at the 2' carbon."
+            },
+            {
+                question: "What does 'semi-conservative' replication mean?",
+                options: [
+                    "Only half the DNA is replicated",
+                    "Each new DNA molecule has one old and one new strand",
+                    "Replication occurs only in one direction",
+                    "DNA is replicated conservatively"
+                ],
+                correct: 1,
+                explanation: "Semi-conservative replication means each new DNA molecule consists of one original (parental) strand and one newly synthesized strand."
+            },
+            {
+                question: "Which of the following is a purine base?",
+                options: [
+                    "Cytosine",
+                    "Thymine",
+                    "Uracil",
+                    "Adenine"
+                ],
+                correct: 3,
+                explanation: "Adenine and guanine are purines (double-ring structures). Cytosine, thymine, and uracil are pyrimidines (single-ring structures)."
+            },
+            {
+                question: "What is the anticodon for the mRNA codon 5'-AUG-3'?",
+                options: [
+                    "5'-UAC-3'",
+                    "3'-UAC-5'",
+                    "5'-TAC-3'",
+                    "3'-TAC-5'"
+                ],
+                correct: 1,
+                explanation: "Anticodons are written 3'→5' and are complementary to mRNA codons. For AUG (5'→3'), the anticodon is UAC (3'→5')."
+            },
+            {
+                question: "Which process occurs in the nucleus of eukaryotic cells?",
+                options: [
+                    "Transcription only",
+                    "Translation only",
+                    "Both transcription and translation",
+                    "Neither transcription nor translation"
+                ],
+                correct: 0,
+                explanation: "In eukaryotes, transcription occurs in the nucleus, while translation occurs in the cytoplasm at ribosomes."
+            },
+            {
+                question: "What is the function of single-strand binding proteins during DNA replication?",
+                options: [
+                    "Unwind DNA",
+                    "Stabilize unwound DNA strands",
+                    "Synthesize RNA primers",
+                    "Join Okazaki fragments"
+                ],
+                correct: 1,
+                explanation: "Single-strand binding proteins bind to and stabilize the unwound DNA strands, preventing them from reannealing or forming secondary structures."
+            },
+            {
+                question: "Which of the following is NOT a stop codon?",
+                options: [
+                    "UAA",
+                    "UAG",
+                    "UGA",
+                    "UGC"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "UAA, UAG, and UGA are stop codons that signal termination of translation. UGC codes for cysteine."
+            },
+            {
+                question: "What is the main function of DNA polymerase I?",
+                options: [
+                    "Main DNA synthesis",
+                    "Unwinding DNA",
+                    "Removing RNA primers and replacing with DNA",
+                    "Joining DNA fragments"
+                ],
+                correct: 2,
+                explanation: "DNA polymerase I removes RNA primers and replaces them with DNA nucleotides during DNA replication."
+            },
+            {
+                question: "Which characteristic of the genetic code allows multiple codons to specify the same amino acid?",
+                options: [
+                    "Universality",
+                    "Degeneracy",
+                    "Unambiguous",
+                    "Non-overlapping"
+                ],
+                correct: 1,
+                explanation: "Degeneracy of the genetic code means that most amino acids are specified by more than one codon (multiple codons for the same amino acid)."
+            },
+            {
+                question: "What type of mutation changes a codon to a different codon for the same amino acid?",
+                options: [
+                    "Missense mutation",
+                    "Nonsense mutation",
+                    "Silent mutation",
+                    "Frameshift mutation"
+                ],
+                correct: 2,
+                explanation: "A silent mutation changes the DNA sequence but does not change the amino acid sequence due to the degeneracy of the genetic code."
+            },
+            {
+                question: "Which enzyme adds the 5' cap to eukaryotic mRNA?",
+                options: [
+                    "Poly-A polymerase",
+                    "RNA polymerase II",
+                    "Capping enzyme",
+                    "Spliceosome"
+                ],
+                correct: 2,
+                explanation: "A capping enzyme adds the 5' cap (modified guanine nucleotide) to eukaryotic mRNA shortly after transcription initiation."
+            },
+            {
+                question: "In DNA replication, why is the lagging strand synthesized discontinuously?",
+                options: [
+                    "DNA polymerase works slowly on that strand",
+                    "The template strand is copied backward",
+                    "DNA synthesis must proceed 5'→3' away from replication fork",
+                    "Helicase unwinds DNA unevenly"
+                ],
+                correct: 2,
+                explanation: "The lagging strand is synthesized discontinuously as Okazaki fragments because DNA polymerase can only synthesize DNA 5'→3', and the lagging strand template is oriented 3'→5' away from the replication fork."
+            },
+            {
+                question: "What is the function of the promoter in transcription?",
+                options: [
+                    "Terminate transcription",
+                    "Initiate transcription by binding RNA polymerase",
+                    "Code for specific amino acids",
+                    "Protect mRNA from degradation"
+                ],
+                correct: 1,
+                explanation: "The promoter is a DNA sequence where RNA polymerase binds to initiate transcription."
+            },
+            {
+                question: "Which of the following is true about introns?",
+                options: [
+                    "They code for proteins",
+                    "They are found in prokaryotic genes",
+                    "They are removed during RNA processing",
+                    "They are part of the final mRNA"
+                ],
+                correct: 2,
+                explanation: "Introns are non-coding sequences in eukaryotic genes that are removed by splicing during RNA processing. Exons are joined to form the mature mRNA."
+            },
+            {
+                question: "What is the role of telomerase?",
+                options: [
+                    "Unwind DNA at replication fork",
+                    "Add telomere sequences to chromosome ends",
+                    "Proofread DNA replication",
+                    "Join Okazaki fragments"
+                ],
+                correct: 1,
+                explanation: "Telomerase adds telomere repeat sequences to the ends of chromosomes to prevent shortening during DNA replication."
+            },
+            {
+                question: "Which process requires tRNA?",
+                options: [
+                    "DNA replication",
+                    "Transcription",
+                    "Translation",
+                    "RNA processing"
+                ],
+                correct: 2,
+                explanation: "tRNA is required for translation, where it brings amino acids to the ribosome and matches its anticodon to mRNA codons."
+            }
+        ];
+
+        // Quiz functionality
+        document.getElementById('startQuiz').addEventListener('click', startQuiz);
+        document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+
+        let timeLeft = 30 * 60; // 30 minutes in seconds
+        let timerInterval;
+        let userAnswers = [];
+
+        function startQuiz() {
+            document.getElementById('startQuiz').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+            
+            // Display questions
+            const questionsContainer = document.getElementById('questions');
+            quizQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <h3>Question ${index + 1}</h3>
+                    <p>${q.question}</p>
+                    <div class="options">
+                        ${q.options.map((option, optIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optIndex}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsContainer.appendChild(questionDiv);
+            });
+
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+
+            // Start timer
+            timerInterval = setInterval(updateTimer, 1000);
+            
+            // Initialize user answers array
+            userAnswers = new Array(quizQuestions.length).fill(-1);
+        }
+
+        function selectOption(e) {
+            const questionIndex = parseInt(e.target.getAttribute('data-question'));
+            const optionIndex = parseInt(e.target.getAttribute('data-option'));
+            
+            // Remove selected class from all options in this question
+            const options = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selected class to clicked option
+            e.target.classList.add('selected');
+            
+            // Store user's answer
+            userAnswers[questionIndex] = optionIndex;
+        }
+
+        function updateTimer() {
+            timeLeft--;
+            
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitQuiz();
+            }
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            
+            // Calculate score
+            let correctCount = 0;
+            quizQuestions.forEach((q, index) => {
+                if (userAnswers[index] === q.correct) {
+                    correctCount++;
+                }
+            });
+            
+            const score = correctCount;
+            const percentage = Math.round((correctCount / quizQuestions.length) * 100);
+            
+            // Display results
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.classList.remove('hidden');
+            
+            // Generate feedback
+            let strengths = [];
+            let improvements = [];
+            
+            // Analyze performance by category
+            let structureCorrect = 0, structureTotal = 0;
+            let replicationCorrect = 0, replicationTotal = 0;
+            let transcriptionCorrect = 0, transcriptionTotal = 0;
+            let translationCorrect = 0, translationTotal = 0;
+            
+            quizQuestions.forEach((q, index) => {
+                // Categorize questions
+                const questionText = q.question.toLowerCase();
+                if (questionText.includes("nucleotide") || questionText.includes("base") || questionText.includes("dna structure") || questionText.includes("double helix")) {
+                    structureTotal++;
+                    if (userAnswers[index] === q.correct) structureCorrect++;
+                } else if (questionText.includes("replication") || questionText.includes("dna polymerase") || questionText.includes("helicase") || questionText.includes("okazaki") || questionText.includes("semi-conservative")) {
+                    replicationTotal++;
+                    if (userAnswers[index] === q.correct) replicationCorrect++;
+                } else if (questionText.includes("transcription") || questionText.includes("rna polymerase") || questionText.includes("mrna") || questionText.includes("promoter")) {
+                    transcriptionTotal++;
+                    if (userAnswers[index] === q.correct) transcriptionCorrect++;
+                } else if (questionText.includes("translation") || questionText.includes("ribosome") || questionText.includes("trna") || questionText.includes("codon") || questionText.includes("genetic code")) {
+                    translationTotal++;
+                    if (userAnswers[index] === q.correct) translationCorrect++;
+                }
+            });
+            
+            // Determine strengths and areas for improvement
+            if (structureTotal > 0 && structureCorrect / structureTotal >= 0.7) strengths.push("understanding nucleic acid structure");
+            else if (structureTotal > 0) improvements.push("reviewing nucleotide components and DNA structure");
+            
+            if (replicationTotal > 0 && replicationCorrect / replicationTotal >= 0.7) strengths.push("knowledge of DNA replication");
+            else if (replicationTotal > 0) improvements.push("studying DNA replication enzymes and processes");
+            
+            if (transcriptionTotal > 0 && transcriptionCorrect / transcriptionTotal >= 0.7) strengths.push("understanding transcription");
+            else if (transcriptionTotal > 0) improvements.push("reviewing transcription processes and RNA types");
+            
+            if (translationTotal > 0 && translationCorrect / translationTotal >= 0.7) strengths.push("understanding translation and genetic code");
+            else if (translationTotal > 0) improvements.push("studying translation, genetic code, and protein synthesis");
+            
+            // If no specific strengths identified, add generic ones
+            if (strengths.length === 0) {
+                strengths = ["basic understanding of nucleic acid concepts"];
+            }
+            
+            // Generate detailed feedback with explanations for incorrect answers
+            let detailedFeedback = "<h3>Question Review</h3>";
+            quizQuestions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === q.correct;
+                
+                detailedFeedback += `
+                    <div class="feedback">
+                        <p><strong>Question ${index + 1}:</strong> ${q.question}</p>
+                        <p>Your answer: ${userAnswer !== -1 ? q.options[userAnswer] : "Not answered"} 
+                        ${isCorrect ? '<span style="color:green">✓ Correct</span>' : '<span style="color:red">✗ Incorrect</span>'}</p>
+                        ${!isCorrect ? `<p>Correct answer: ${q.options[q.correct]}</p>` : ''}
+                        <p><strong>Explanation:</strong> ${q.explanation}</p>
+                    </div>
+                `;
+            });
+            
+            resultsContainer.innerHTML = `
+                <h2>Quiz Results</h2>
+                <div class="score">${score}/${quizQuestions.length} (${percentage}%)</div>
+                
+                <div class="feedback">
+                    <h3>Performance Analysis</h3>
+                    <p><span class="strength">Strengths:</span> ${strengths.join(', ')}</p>
+                    <p><span class="improvement">Areas for Improvement:</span> ${improvements.join(', ')}</p>
+                    
+                    <h4>How to Improve:</h4>
+                    <ul>
+                        <li>Review nucleotide structure and base pairing rules</li>
+                        <li>Study DNA replication enzymes and the replication fork</li>
+                        <li>Understand the processes of transcription and translation</li>
+                        <li>Learn the genetic code and mutation types</li>
+                        <li>Watch the recommended videos on Nucleic Acids</li>
+                    </ul>
+                </div>
+                
+                <p>${percentage >= 80 ? 'Excellent work! You have a strong understanding of Nucleic Acids.' : 
+                    percentage >= 60 ? 'Good job! You understand the basics but could benefit from more practice.' : 
+                    'Keep studying! Review the material and try the quiz again to improve your understanding.'}</p>
+                
+                ${detailedFeedback}
+                
+                <button id="retryQuiz" class="btn">Retry Quiz</button>
+            `;
+            
+            document.getElementById('retryQuiz').addEventListener('click', function() {
+                location.reload();
+            });
+            
+            // Scroll to results
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
